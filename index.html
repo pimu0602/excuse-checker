@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>言い訳チェッカー</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <p class="eyebrow">Diagnosis Tool</p>
+      <h1>言い訳チェッカー</h1>
+      <p class="lead">文章を「事実」「言い訳」「次の行動」に分類します。</p>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section class="panel input-panel" aria-labelledby="input-title">
+      <div class="panel-heading">
+        <p class="section-label">Input</p>
+        <h2 id="input-title">文章入力</h2>
+      </div>
+
+      <label class="textarea-label" for="excuseText">チェックする文章</label>
+      <textarea
+        id="excuseText"
+        placeholder="例：時間がないので後回しにしていた。今日まずは10分だけ調べる。"
+        rows="13"
+      ></textarea>
+
+      <p id="message" class="message" role="alert"></p>
+
+      <div class="button-row">
+        <button type="button" id="checkButton" class="button primary">チェックする</button>
+        <button type="button" id="resetButton" class="button secondary">リセット</button>
+      </div>
+    </section>
+
+    <section class="panel result-panel" aria-labelledby="result-title" aria-live="polite">
+      <div class="panel-heading">
+        <p class="section-label">Result</p>
+        <h2 id="result-title">診断結果</h2>
+      </div>
+
+      <div class="score-grid">
+        <article class="score-card">
+          <span class="score-label">言い訳濃度</span>
+          <strong id="excuseScore">0%</strong>
+        </article>
+        <article class="score-card">
+          <span class="score-label">行動変換率</span>
+          <strong id="actionScore">0%</strong>
+        </article>
+      </div>
+
+      <div class="diagnosis-card">
+        <span class="score-label">一言診断</span>
+        <p id="diagnosisText">文章を入力すると診断結果が表示されます。</p>
+      </div>
+
+      <div class="count-row" aria-label="分類数">
+        <span>全文数 <strong id="totalCount">0</strong></span>
+        <span>事実 <strong id="factCount">0</strong></span>
+        <span>言い訳 <strong id="excuseCount">0</strong></span>
+        <span>次の行動 <strong id="actionCount">0</strong></span>
+      </div>
+
+      <div id="resultCards" class="result-cards">
+        <div class="empty-state">分類結果はここに表示されます。</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
