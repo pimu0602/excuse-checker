@@ -23,8 +23,7 @@ const excuseKeywords = [
 
 const actionKeywords = [
   "まずは",
-  "今日",
-  "明日",
+  "やってみる",
   "やる",
   "試す",
   "確認する",
@@ -72,12 +71,15 @@ function includesAnyKeyword(sentence, keywords) {
 }
 
 function classifySentence(sentence) {
-  if (includesAnyKeyword(sentence, actionKeywords)) {
-    return "action";
-  }
-
+  // 言い訳の語を含む文は言い訳を優先する。
+  // 以前は行動語を優先していたため「今日は忙しくてできない」のような文が
+  // 「次の行動」に誤分類されていた。
   if (includesAnyKeyword(sentence, excuseKeywords)) {
     return "excuse";
+  }
+
+  if (includesAnyKeyword(sentence, actionKeywords)) {
+    return "action";
   }
 
   return "fact";
